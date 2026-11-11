@@ -4,6 +4,7 @@
 
     <!-- Permiso obligatorio para Firebase Auth y Firestore -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -36,16 +37,9 @@
             android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.APP3B" />
+        <!-- Actividad para mostrar Usuarios en una Tabla -->
         <activity
-            android:name=".model.Usuario"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".model.UsuariosAdapter"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".model.UsuariosFragment"
+            android:name=".TablaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
