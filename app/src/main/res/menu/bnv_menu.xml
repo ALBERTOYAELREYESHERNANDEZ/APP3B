@@ -21,4 +21,9 @@
         android:icon="@drawable/ic_ubicacion"
         android:title="Mapa" />
 
+    <item
+        android:id="@+id/navTablaFragment"
+        android:icon="@drawable/ic_tabla"
+        android:title="Tabla" />
+
 </menu>

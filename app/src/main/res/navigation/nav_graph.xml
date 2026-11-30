@@ -45,6 +45,13 @@
             app:destination="@id/UbicationDetailDialogFragment" />
     </fragment>
 
+    <!-- TABLA FIREBASE -->
+    <fragment
+        android:id="@+id/navTablaFragment"
+        android:name="com.example.app3b.ui.theme.fragments.TablaFragment"
+        android:label="Tabla"
+        tools:layout="@layout/fragment_tabla" />
+
     <!-- DIÁLOGOS DE DETALLE -->
     <dialog
         android:id="@+id/SpeakersDetailDialogFragment"

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <TableLayout
+            android:id="@+id/tableLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="*">
+
+            <!-- ENCABEZADO DE LA TABLA -->
+            <TableRow
+                android:background="#DDDDDD"
+                android:padding="8dp">
+
+                <TextView
+                    android:text="Nombre"
+                    android:textStyle="bold"
+                    android:textSize="16sp"
+                    android:padding="4dp" />
+
+                <TextView
+                    android:text="Correo / Rol"
+                    android:textStyle="bold"
+                    android:textSize="16sp"
+                    android:padding="4dp" />
+            </TableRow>
+
+        </TableLayout>
+
+    </ScrollView>
+
+    <ProgressBar
+        android:id="@+id/progressBarTabla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvEmptyMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="No hay registros en Firebase"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+</FrameLayout>

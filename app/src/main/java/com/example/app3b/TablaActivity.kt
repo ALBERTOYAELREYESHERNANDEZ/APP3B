@@ -5,60 +5,71 @@ import android.util.Log
 import android.widget.TableLayout
 import android.widget.TableRow
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class TablaActivity : AppCompatActivity() {
 
     private lateinit var tableLayout: TableLayout
     private val db = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tabla)
 
-        // 1. Vincular el TableLayout del XML
         tableLayout = findViewById(R.id.tableLayout)
-
-        // 2. Ejecutar la función para consultar Firebase
         consultarYMostrarDatos()
     }
 
     private fun consultarYMostrarDatos() {
-        // Cambia "usuarios" por el nombre de tu colección en Firestore (ej. "mis_casas", "homes", etc.)
-        db.collection("usuarios")
-            .get()
-            .addOnSuccessListener { result ->
-                for (document in result) {
-                    // Extraer los campos de cada documento (asegúrate de que coincidan con los de tu consola de Firebase)
-                    val columna1 = document.getString("nombre") ?: "Sin nombre"
-                    val columna2 = document.getString("rol") ?: "Sin rol"
+        if (auth.currentUser == null) {
+            Toast.makeText(this, "Debes iniciar sesión para consultar los datos", Toast.LENGTH_LONG).show()
+            return
+        }
 
-                    // 3. Crear una nueva Fila (TableRow) por cada registro encontrado
-                    val row = TableRow(this)
-                    row.setPadding(0, 12, 0, 12)
+        val collectionsToSearch = listOf("users", "usuarios")
 
-                    // Crear la celda 1 (TextView)
-                    constituirCelda(columna1, row)
+        for (collectionName in collectionsToSearch) {
+            db.collection(collectionName)
+                .get()
+                .addOnSuccessListener { result ->
+                    for (document in result) {
+                        val nombre = document.getString("nombre")
+                            ?: document.getString("name")
+                            ?: "Sin nombre"
+                        val correo = document.getString("correo")
+                            ?: document.getString("email")
+                            ?: ""
+                        val rol = document.getString("rol")
+                            ?: document.getString("role")
+                            ?: "Sin rol"
 
-                    // Crear la celda 2 (TextView)
-                    constituirCelda(columna2, row)
+                        val detalle = if (correo.isNotEmpty()) "$correo ($rol)" else rol
 
-                    // 4. Agregar la fila completa al TableLayout principal
-                    tableLayout.addView(row)
+                        val row = TableRow(this)
+                        row.setPadding(0, 12, 0, 12)
+
+                        constituirCelda(nombre, row)
+                        constituirCelda(detalle, row)
+
+                        tableLayout.addView(row)
+                    }
                 }
-            }
-            .addOnFailureListener { exception ->
-                Log.e("FirebaseError", "Error al obtener los datos: ${exception.message}")
-            }
+                .addOnFailureListener { exception ->
+                    Log.e("FirebaseError", "Error al obtener datos de $collectionName: ${exception.message}")
+                    Toast.makeText(this, "Error Firebase: ${exception.message}", Toast.LENGTH_LONG).show()
+                }
+        }
     }
 
-    // Función auxiliar para no repetir código al crear celdas de texto
     private fun constituirCelda(texto: String, row: TableRow) {
         val textView = TextView(this)
         textView.text = texto
-        textView.textSize = 14sp
-                textView.setPadding(4, 4, 4, 4)
+        textView.textSize = 14f
+        textView.setPadding(4, 4, 4, 4)
         row.addView(textView)
     }
 }
